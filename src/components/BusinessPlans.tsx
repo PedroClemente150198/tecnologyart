@@ -1,0 +1,38 @@
+import { ArrowUpRight, Check } from "lucide-react";
+
+const whatsapp = (message: string) => `https://wa.me/593967461637?text=${encodeURIComponent(message)}`;
+const plans = [
+  { name: "Landing page", price: 299, tag: "Para empezar", description: "Presenta tu negocio o una campaña y lleva las consultas a tu WhatsApp.", time: "5–7 días hábiles", features: ["1 página con hasta 6 secciones", "Diseño adaptado a celulares y computadoras", "Botón de WhatsApp, redes y ubicación", "Formulario de contacto enviado a tu correo", "Títulos y descripciones para buscadores", "2 rondas de ajustes antes de publicar"], limit: "Sin panel de edición, tienda ni reservas." },
+  { name: "Web empresarial", price: 549, tag: "Para crecer", description: "Dale a tu empresa una presencia completa y explica por qué elegirte.", time: "10–15 días hábiles", features: ["Hasta 5 páginas: inicio, empresa, servicios, proyectos y contacto", "Todo lo incluido en Landing page", "Panel para editar textos e imágenes", "Carga inicial de hasta 10 servicios o proyectos", "Configuración de medición de visitas con tu cuenta", "Capacitación de 1 hora para administrar tu web"], limit: "Sin carrito, pagos ni sistemas internos." },
+  { name: "Tienda online", price: 849, tag: "Para vender", description: "Recibe pedidos y administra tu catálogo desde un solo lugar.", time: "15–25 días hábiles", features: ["Hasta 5 páginas informativas y catálogo", "Carga inicial de hasta 20 productos simples", "Carrito, pedidos e inventario básico", "1 pasarela de pago, sujeta a aprobación del proveedor", "Tarifas de envío por zona, sin integración con courier", "Panel de administración y capacitación de 1 hora"], limit: "Comisiones de pago, facturación electrónica e integraciones se cotizan aparte." }
+];
+
+export function BusinessPlans() {
+  return <section id="planes" className="content-section page-width" aria-labelledby="plans-title">
+    <SectionHeading number="01" eyebrow="Planes web · Ecuador · USD" title="Una web para cada etapa de tu negocio." id="plans-title" />
+    <p className="section-lead">Elige tu punto de partida. Definimos el alcance y el valor total por escrito antes de comenzar. Desarrollo con pago único; mantenimiento opcional.</p>
+    <div className="pricing-grid">{plans.map((plan, index) => <article className={`pricing-card ${index === 1 ? "pricing-featured" : ""}`} key={plan.name}>
+      <p className="eyebrow">{plan.tag}</p><h3>{plan.name}</h3><p className="plan-description">{plan.description}</p>
+      <div className="plan-price"><span>Desde</span><strong>${plan.price}</strong><span>USD · pago único</span></div>
+      <p className="plan-delivery">Entrega estimada: {plan.time}</p>
+      <a className={`button ${index === 1 ? "primary" : "secondary"}`} href={whatsapp(`Hola TecnologyArt, me interesa el plan ${plan.name} desde $${plan.price}. Mi negocio es: `)} target="_blank" rel="noopener noreferrer">Cotizar {plan.name} <ArrowUpRight size={16} /></a>
+      <ul>{plan.features.map(feature => <li key={feature}><Check size={16} aria-hidden="true" /><span>{feature}</span></li>)}</ul><p className="plan-limit">{plan.limit}</p>
+    </article>)}</div>
+    <div className="plan-conditions"><h3>Qué incluye la puesta en marcha</h3><p>Todos los planes incluyen publicación, conexión de tu dominio, configuración de HTTPS y 30 días de corrección de errores del desarrollo entregado. El plazo comienza al recibir el anticipo, los textos, las imágenes y los accesos necesarios.</p>  {/* <p><strong>Costos externos:</strong> dominio, hosting, correo empresarial y licencias se pagan por separado al proveedor y se renuevan según su tarifa. Como presupuesto orientativo, reserva $80–180 USD al año para dominio .com y alojamiento básico; una tienda puede requerir más. Confirmamos estos valores antes de contratar.</p> */} <p><strong>Condiciones:</strong> 50% de anticipo y 50% antes de publicar. Precios base en USD; los impuestos aplicables se detallan en la cotización. Textos, logo, fotografías y textos legales los proporciona el cliente. Páginas extra, traducciones, nuevas funciones y cambios fuera del alcance se cotizan aparte.</p></div>
+    <div className="service-extras"><article><p className="eyebrow">Después del lanzamiento</p><h3>Cuidado web · desde $35/mes</h3><p>Opcional. Revisión mensual, actualizaciones compatibles, respaldo mensual y hasta 1 hora de cambios de contenido al mes, no acumulable. Sin nuevas funcionalidades ni soporte 24/7. Hosting y licencias aparte.</p><a className="text-link" href={whatsapp("Hola TecnologyArt, quiero conocer el mantenimiento web desde $35 al mes.")} target="_blank" rel="noopener noreferrer">Consultar mantenimiento <ArrowUpRight size={16} /></a></article><article><p className="eyebrow">Cuando necesitas algo más</p><h3>Software a medida</h3><p>Sistemas administrativos, reservas, automatizaciones e integraciones. Revisamos tu proceso y preparamos una propuesta con alcance, etapas y presupuesto propios.</p><a className="text-link" href="#cotizar">Conversemos sobre tu sistema <ArrowUpRight size={16} /></a></article></div>
+    <article className="custom-projects">
+      <div><p className="eyebrow">Proyectos personales · Ingeniería y áreas afines</p><h3>Tu idea también puede convertirse en una solución.</h3><p>Desarrollo de prototipos, aplicaciones personales, herramientas de cálculo, visualización de datos y automatizaciones para proyectos de ingeniería y disciplinas afines.</p><ul><li>Prototipos y pruebas de concepto para validar una idea.</li><li>Aplicaciones web o de escritorio para necesidades específicas.</li><li>Procesamiento de datos, reportes y herramientas de apoyo técnico.</li><li>Integración de APIs y automatización de tareas.</li></ul></div>
+      <div className="custom-projects-quote"><p className="eyebrow">Cotización personalizada</p><h3>Según la solución</h3><p>Sin tarifa fija. Evaluamos el objetivo, la complejidad, los entregables y el plazo para preparar tu propuesta. Comparte tu idea, requisitos o avances y definimos cómo ayudarte.</p><a className="button primary" href={whatsapp("Hola TecnologyArt, quiero cotizar un proyecto personal o de ingeniería. La solución que necesito es: ")} target="_blank" rel="noopener noreferrer">Cuéntame tu proyecto <ArrowUpRight size={16} /></a></div>
+    </article>
+    <div className="sales-faq"><h3>Antes de elegir tu plan</h3>{[
+      ["¿Qué plan me conviene?", "Una landing es ideal para presentar una oferta y recibir consultas. Una web empresarial permite desarrollar varios servicios en páginas independientes. Una tienda agrega catálogo, carrito y gestión de pedidos."],
+      ["¿Mi página aparecerá primera en Google?", "Incluimos una base técnica para buscadores, sin prometer posiciones ni ventas. Una estrategia continua de SEO y las campañas publicitarias se presupuestan por separado."],
+      ["¿Podré administrar mi página?", "Web empresarial y Tienda online incluyen panel y capacitación. La landing no incluye editor; puedes solicitar cambios puntuales o contratar mantenimiento. Las cuentas del dominio y alojamiento quedan a tu nombre."],
+      ["¿Cómo empezamos?", "Cuéntame sobre tu negocio por WhatsApp. Confirmamos el plan, contenido, costos externos y condiciones en una cotización. Después del anticipo preparo el diseño, revisamos los ajustes acordados y publicamos tras tu aprobación."]
+    ].map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+  </section>;
+}
+
+function SectionHeading({ number, eyebrow, title, id }: { number: string; eyebrow: string; title: string; id: string }) {
+ return <div className="section-heading"><p className="eyebrow">{number} / {eyebrow}</p><h2 id={id}>{title}</h2></div>;
+}
